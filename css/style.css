@@ -1,0 +1,254 @@
+/* ================================== General Styles ================================== */
+/*
+  All styles in this section apply across the entire site.
+  This includes base styles for body, global selectors, and utility classes.
+*/
+
+:root {
+  --primary-color: #007bff;
+  --secondary-color: #5bc0de;
+  --dark-color: #343a40;
+  --light-color: #f8f9fa;
+  --white-color: #fff;
+  --success-color: #28a745;
+  --danger-color: #dc3545;
+  --border-radius: 5px;
+  --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: var(--light-color);
+}
+
+a {
+  text-decoration: none !important;
+  color: var(--white-color);
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--secondary-color);
+}
+
+.line {
+  width: 100px;
+  height: 3px;
+  background-color: var(--primary-color);
+  margin: 10px auto;
+}
+
+/* ================================== Header & Navigation ================================== */
+/*
+  Styles specific to the header and navigation elements.
+*/
+.header-content {
+  height: 70px;
+}
+
+.nav-link {
+  color: var(--white-color);
+  padding: 0.5rem 1rem;
+}
+
+.nav-link:hover {
+  color: var(--secondary-color);
+}
+
+#userInfo {
+  gap: 1rem;
+}
+
+/* ================================== Forms (Login/Register) ================================== */
+/*
+  Styles for the login and registration forms.
+*/
+.section-form {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  max-width: 500px;
+  text-align: center;
+  padding: 30px;
+  box-shadow: var(--box-shadow);
+  color: var(--white-color);
+}
+
+.section-form h2 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+
+.section-form input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid var(--white-color);
+  border-radius: var(--border-radius);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white-color);
+}
+
+.section-form input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.section-form input[type="submit"] {
+  background-color: var(--secondary-color);
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.section-form input[type="submit"]:hover {
+  background-color: #4a9ecb;
+}
+
+.section-form a {
+  font-weight: bold;
+}
+
+/* ================================== Product Cards ================================== */
+/*
+  Styles for the product item cards on the main page and cart page.
+*/
+.product-item {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-item:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--box-shadow);
+}
+
+.product-item .card {
+  border: 1px solid var(--primary-color);
+  border-radius: var(--border-radius);
+  height: 100%;
+}
+
+.product-item-img {
+  width: 80%;
+  height: 200px;
+  object-fit: contain;
+  margin: auto;
+}
+
+.product-item-desc {
+  padding-left: 1rem;
+}
+
+.product-item-desc p {
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.card-price span {
+  font-size: 1.2rem;
+  color: var(--success-color);
+  font-weight: bold;
+}
+
+.card-price del {
+  color: var(--danger-color);
+  font-size: 0.9rem;
+}
+
+.product-item-action {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+}
+
+.product-item-action .btn {
+  font-size: 0.9rem;
+}
+
+.product-item-action i {
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.product-item-action .fa-heart {
+  color: var(--danger-color);
+}
+
+/* ================================== Cart & Favorites ================================== */
+/*
+  Styles for the shopping cart and favorites sections.
+*/
+.total {
+  width: fit-content;
+  margin: 2rem auto;
+}
+
+.buyProudect {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.buyProudect input {
+  width: 50px;
+  text-align: center;
+  border: 1px solid var(--primary-color);
+  border-radius: var(--border-radius);
+}
+
+.buyProudect button {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.8rem;
+}
+
+.cartsProudect {
+  border: 1px solid var(--primary-color);
+  position: absolute;
+  top: 70px;
+  right: 0;
+  width: 300px;
+  transform: translateX(calc(100% - 30px));
+  z-index: 1000;
+  display: none;
+}
+
+.cartsProudect.active {
+  display: block;
+}
+
+/* ================================== No Internet Overlay ================================== */
+/*
+  Styles for the "No Internet" overlay.
+*/
+.noInternet {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.9);
+  color: var(--white-color);
+  z-index: 2000;
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.noInternet .content {
+  text-align: center;
+}
+
+.noInternet .title {
+  font-size: 3rem;
+  color: var(--danger-color);
+}
